@@ -5,37 +5,37 @@
       "horizon": 1,
       "scores": {
         "har": {
-          "qlike": 0.20381,
-          "rmse_log": 0.55019
+          "qlike": 0.20914,
+          "rmse_log": 0.56775
         },
         "hasard": {
-          "qlike": 0.23268,
-          "rmse_log": 0.62508
+          "qlike": 0.24144,
+          "rmse_log": 0.6449
         },
         "ewma": {
-          "qlike": 0.24575,
-          "rmse_log": 0.6423
+          "qlike": 0.25092,
+          "rmse_log": 0.66031
         }
       },
       "gagnant": "har",
       "gagnant_rmse": "har",
       "har_retenu": true,
       "n_entrainement": 3707,
-      "n_test": 2625,
+      "n_test": 2659,
       "n_titres": 58,
       "coupe": "2026-09-25",
       "periode": [
         "2026-06-21",
-        "2026-11-27"
+        "2026-11-28"
       ],
       "modele": {
-        "b0": -0.14471408647204004,
-        "b_jour": 0.40938743284729606,
-        "b_semaine": 0.2703845063565088,
-        "b_mois": 0.30303764357376656,
-        "somme_pentes": 0.9828095827775714,
-        "n_obs": 6332,
-        "r2": 0.8583620203564291
+        "b0": -0.16735847601133963,
+        "b_jour": 0.4139029146079994,
+        "b_semaine": 0.24547731334944095,
+        "b_mois": 0.32140086180846955,
+        "somme_pentes": 0.9807810897659099,
+        "n_obs": 6366,
+        "r2": 0.85390895381936
       }
     },
     "20": {
@@ -43,28 +43,28 @@
       "horizon": 20,
       "scores": {
         "har": {
-          "qlike": 0.12791,
-          "rmse_log": 0.44087
+          "qlike": 0.13286,
+          "rmse_log": 0.44768
         },
         "hasard": {
-          "qlike": 0.23198,
-          "rmse_log": 0.59692
+          "qlike": 0.22957,
+          "rmse_log": 0.59434
         },
         "ewma": {
-          "qlike": 0.09615,
-          "rmse_log": 0.40182
+          "qlike": 0.10133,
+          "rmse_log": 0.42149
         }
       },
       "gagnant": "ewma",
       "gagnant_rmse": "ewma",
       "har_retenu": false,
-      "n_entrainement": 3184,
-      "n_test": 2046,
+      "n_entrainement": 3189,
+      "n_test": 2075,
       "n_titres": 58,
-      "coupe": "2026-09-13",
+      "coupe": "2026-09-14",
       "periode": [
         "2026-06-21",
-        "2026-11-08"
+        "2026-11-09"
       ],
       "modele": null
     }
