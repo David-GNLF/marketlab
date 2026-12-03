@@ -5,37 +5,37 @@
       "horizon": 1,
       "scores": {
         "har": {
-          "qlike": 0.20742,
-          "rmse_log": 0.56357
+          "qlike": 0.20616,
+          "rmse_log": 0.56255
         },
         "hasard": {
-          "qlike": 0.24815,
-          "rmse_log": 0.64752
+          "qlike": 0.24576,
+          "rmse_log": 0.64473
         },
         "ewma": {
-          "qlike": 0.24263,
-          "rmse_log": 0.62187
+          "qlike": 0.23284,
+          "rmse_log": 0.61734
         }
       },
       "gagnant": "har",
       "gagnant_rmse": "har",
       "har_retenu": true,
-      "n_entrainement": 3762,
-      "n_test": 2721,
+      "n_entrainement": 3767,
+      "n_test": 2774,
       "n_titres": 58,
-      "coupe": "2026-09-26",
+      "coupe": "2026-09-27",
       "periode": [
         "2026-06-21",
-        "2026-11-30"
+        "2026-12-01"
       ],
       "modele": {
-        "b0": -0.1678607822235498,
-        "b_jour": 0.40508302242116234,
-        "b_semaine": 0.24665978193564053,
-        "b_mois": 0.3291014253983698,
-        "somme_pentes": 0.9808442297551727,
-        "n_obs": 6483,
-        "r2": 0.8542282883740824
+        "b0": -0.17059678908405174,
+        "b_jour": 0.40684717571159235,
+        "b_semaine": 0.24427644193242798,
+        "b_mois": 0.3296221221645321,
+        "somme_pentes": 0.9807457398085524,
+        "n_obs": 6541,
+        "r2": 0.8543152693336533
       }
     },
     "20": {
@@ -43,28 +43,28 @@
       "horizon": 20,
       "scores": {
         "har": {
-          "qlike": 0.14413,
-          "rmse_log": 0.46345
+          "qlike": 0.15094,
+          "rmse_log": 0.47284
         },
         "hasard": {
-          "qlike": 0.22849,
-          "rmse_log": 0.59352
+          "qlike": 0.23219,
+          "rmse_log": 0.5963
         },
         "ewma": {
-          "qlike": 0.12585,
-          "rmse_log": 0.50295
+          "qlike": 0.1105,
+          "rmse_log": 0.44206
         }
       },
       "gagnant": "ewma",
-      "gagnant_rmse": "har",
+      "gagnant_rmse": "ewma",
       "har_retenu": false,
-      "n_entrainement": 3247,
+      "n_entrainement": 3305,
       "n_test": 2134,
       "n_titres": 58,
-      "coupe": "2026-09-15",
+      "coupe": "2026-09-16",
       "periode": [
         "2026-06-21",
-        "2026-11-11"
+        "2026-11-12"
       ],
       "modele": null
     }

@@ -1,16 +1,16 @@
 {
- "n": 10472,
- "n_effectif": 523,
+ "n": 10563,
+ "n_effectif": 528,
  "taux_de_base_%": 47.4,
  "paliers": [
   {
    "note_min": -58.5,
    "note_max": 81.3,
    "proba": 47.4,
-   "n": 10472
+   "n": 10563
   }
  ],
- "brier_avant": 0.2998,
+ "brier_avant": 0.2995,
  "brier_calibre": 0.2493,
  "brier_taux_de_base": 0.2493,
  "gain_sur_taux_de_base": -0.0,
