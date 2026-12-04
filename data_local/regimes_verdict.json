@@ -16,7 +16,7 @@
       "mesurable": true,
       "inverse": false,
       "motif": null,
-      "ic_purge": -0.0298,
+      "ic_purge": -0.0452,
       "part_concluante_%": 0.0,
       "obs_independantes": 19
     },
@@ -25,12 +25,12 @@
       "mesurable": true,
       "inverse": false,
       "motif": null,
-      "ic_purge": -0.0249,
+      "ic_purge": -0.0234,
       "part_concluante_%": 0.0,
       "obs_independantes": 15
     }
   },
   "mesurable": true,
-  "ic_global": 0.0193,
+  "ic_global": 0.0192,
   "lecture": "Aucun régime ne justifie de suspendre l'avis directionnel."
 }
