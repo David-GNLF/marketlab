@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pandas as pd
 
-from marketlab import (config, ftps, notify, rapport_seance,
+from marketlab import (comptes_swing, config, ftps, notify, rapport_seance,
                        risque_portefeuille, surveillance)
 from marketlab.data import get_ohlcv
 
@@ -779,10 +779,16 @@ def main() -> int:
             if not compte:
                 continue
             evenements = []
+            # Les robots Swing sont gérés heure par heure par la veille
+            # (marketlab/comptes_swing.py) : la tenue nocturne sur les
+            # extrêmes du JOUR les fermerait sur des prix d'avant leur
+            # entrée. La nuit ne leur facture que le portage.
+            est_swing = compte["nom"] in comptes_swing.COMPTES
             if compte["nom"] in ROBOTS:
                 evenements += appliquer_generation(compte)
-            evenements += tenir_compte(compte)
-            evenements += executer_ordres(compte)
+            if not est_swing:
+                evenements += tenir_compte(compte)
+                evenements += executer_ordres(compte)
             evenements += facturer_portage(compte)
             # SURVEILLANCE DES POSITIONS OUVERTES. La chaîne d'encadrement
             # jugeait l'idée à l'entrée puis ne regardait plus jamais la
@@ -816,6 +822,10 @@ def main() -> int:
             elif est_derive:
                 evenements += decisions_derive(
                     compte, PROFILS_DERIVE[compte["nom"]])
+            if est_swing and evenements:
+                compte.setdefault("journal_robot", []).extend(
+                    [f"[{_maintenant()}] {e}" for e in evenements])
+                compte["journal_robot"] = compte["journal_robot"][-60:]
             if est_robot or est_derive:
                 compte.setdefault("journal_robot", []).extend(
                     [f"[{_maintenant()}] {e}" for e in evenements])
@@ -834,10 +844,17 @@ def main() -> int:
             classement.append({
                 # le porteur de dérive est présenté comme un robot : mêmes
                 # panneaux de transparence (positions, journal), règles écrites
-                "nom": compte["nom"], "est_robot": est_robot or est_derive,
+                "nom": compte["nom"],
+                "est_robot": est_robot or est_derive or est_swing,
+                # le front choisit les règles affichées sur ce type, jamais
+                # sur l'absence d'horizon (un robot Swing n'en a pas non plus)
+                "type": ("porteur" if est_derive else "swing" if est_swing
+                         else "verdicts" if est_robot else "humain"),
                 "horizon": ROBOTS.get(compte["nom"], {}).get("horizon"),
                 "specialite": (PROFILS_DERIVE[compte["nom"]]["libelle"]
                                if est_derive else
+                               comptes_swing.COMPTES[compte["nom"]]["libelle"]
+                               if est_swing else
                                ROBOTS.get(compte["nom"], {}).get("libelle")),
                 "equite": equite,
                 "perf_%": round((equite / compte["capital_initial"] - 1) * 100, 2),
@@ -852,9 +869,9 @@ def main() -> int:
                                 ("symbole", "sens", "levier", "marge",
                                  "prix_entree", "stop", "objectif", "raison")}
                                for p in compte["positions"]]
-                              if est_robot or est_derive else None),
+                              if est_robot or est_derive or est_swing else None),
                 "journal": (compte.get("journal_robot", [])[-15:]
-                            if est_robot or est_derive else None),
+                            if est_robot or est_derive or est_swing else None),
                 # Le détail des trades clos est exposé pour TOUS les comptes,
                 # robots comme humains : sans lui, on constate une perte sans
                 # jamais savoir sur quoi ni pourquoi.

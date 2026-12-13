@@ -1643,7 +1643,7 @@ function Trajectoire({ robot, meilleurPredicteur }) {
   // annualiser moins de deux semaines projetterait du bruit en %/an
   const annualise = jours >= 14 && ratio > 0
     ? (Math.pow(ratio, 365 / jours) - 1) * 100 : null;
-  const estPorteur = !robot.horizon;      // un porteur n'a pas d'horizon de verdict
+  const estPorteur = robot.type ? robot.type === "porteur" : !robot.horizon;
   const ecart = estPorteur && meilleurPredicteur != null
     ? robot["perf_%"] - meilleurPredicteur : null;
   return (
@@ -1677,7 +1677,7 @@ function PageConcours() {
   if (!donnees) return <Chargement erreur={erreur} />;
   const robots = donnees.comptes?.filter((c) => c.est_robot) ?? [];
   // le repère de la course : la meilleure performance parmi ceux qui PRÉDISENT
-  const predicteurs = robots.filter((c) => c.horizon);
+  const predicteurs = robots.filter((c) => c.type ? c.type === "verdicts" : c.horizon);
   const meilleurPredicteur = predicteurs.length
     ? Math.max(...predicteurs.map((c) => c["perf_%"])) : null;
   return (
@@ -1727,7 +1727,14 @@ function PageConcours() {
             ? `horizon ${robot.horizon} séances`
             : (robot.specialite ?? "règles propres")},
             en transparence totale</h3>
-          <p className="note">{!robot.horizon
+          <p className="note">{robot.type === "swing"
+            ? "Il prend automatiquement chaque signal du scanner Swing H4 "
+              + "(tendance EMA 50/200, repli du RSI, clôture H4 au-delà de "
+              + "l'EMA 50) : risque 1 % par trade, moitié si c'est le même "
+              + "pari qu'une position ouverte, stop 2 ATR, objectif 2 R, "
+              + "sortie au bout de 10 jours. Stops et objectifs vérifiés "
+              + "toutes les 15 minutes. " + (robot.specialite ?? "")
+            : (robot.type ? robot.type === "porteur" : !robot.horizon)
             ? "Il ne lit aucun verdict : il PORTE un panier équipondéré "
               + "d'actions passées au filtre qualité, ni stop ni objectif, "
               + "rééquilibrage mensuel au-delà de 25 % d'écart — "

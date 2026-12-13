@@ -211,8 +211,33 @@ def _charger_etat() -> dict:
         return {}
 
 
+def lire_h1(sym: str) -> pd.DataFrame:
+    from marketlab.data import get_ohlcv
+    return get_ohlcv(sym, interval="1h", lookback_days=120)
+
+
+def signaux_courants(quand: pd.Timestamp | None = None,
+                     lire=None) -> list[dict]:
+    """Les signaux portés par la dernière bougie H4 close, tous instruments.
+
+    Calculés UNE fois par passage et partagés : la notification et les
+    robots Swing lisent la même liste, ils ne peuvent pas diverger.
+    """
+    quand = quand if quand is not None else pd.Timestamp.now("UTC").tz_localize(None)
+    lire = lire or lire_h1
+    courants: list[dict] = []
+    for sym in UNIVERS:
+        try:
+            sig = signal_du_jour(sym, bougies_h4(lire(sym), quand))
+        except Exception:
+            continue                    # un instrument muet n'arrête pas le scan
+        if sig is not None:
+            courants.append(sig)
+    return courants
+
+
 def scanner(quand: pd.Timestamp | None = None, envoyer=None,
-            lire=None) -> list[dict]:
+            lire=None, courants: list[dict] | None = None) -> list[dict]:
     """Un passage : détecte, notifie les signaux NOUVEAUX, mémorise.
 
     Une bougie H4 dure 4 heures et la veille repasse toutes les 15 minutes :
@@ -220,28 +245,17 @@ def scanner(quand: pd.Timestamp | None = None, envoyer=None,
     symbole, la dernière bougie déjà signalée.
 
     `quand`, `envoyer` et `lire` sont des paramètres pour les tests :
-    jamais d'horloge cachée, jamais de réseau dans un test.
+    jamais d'horloge cachée, jamais de réseau dans un test. `courants` évite
+    de recalculer les signaux quand l'appelant les a déjà.
     """
-    quand = quand if quand is not None else pd.Timestamp.now("UTC").tz_localize(None)
-    if lire is None:
-        from marketlab.data import get_ohlcv
-
-        def lire(sym):
-            return get_ohlcv(sym, interval="1h", lookback_days=120)
     if envoyer is None:
         from marketlab import notify
         envoyer = notify.envoyer
+    if courants is None:
+        courants = signaux_courants(quand, lire)
 
     etat = _charger_etat()
-    nouveaux: list[dict] = []
-    for sym in UNIVERS:
-        try:
-            sig = signal_du_jour(sym, bougies_h4(lire(sym), quand))
-        except Exception:
-            continue                    # un instrument muet n'arrête pas le scan
-        if sig is None or etat.get(sym) == sig["bougie"]:
-            continue
-        nouveaux.append(sig)
+    nouveaux = [s for s in courants if etat.get(s["symbole"]) != s["bougie"]]
 
     for sig in nouveaux:
         autres = [a for a in nouveaux if a is not sig]

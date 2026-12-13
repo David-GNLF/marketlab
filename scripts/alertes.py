@@ -92,15 +92,29 @@ def un_passage(universes=None, dry_run=False) -> dict:
         # Le scanner Swing H4 du compte démo XM : une notification
         # seulement quand les TROIS conditions sont réunies sur une bougie
         # H4 close (tendance, repli du RSI, clôture au-delà de l'EMA 50).
+        courants = None
         try:
             from marketlab import signaux_swing
-            nouveaux = signaux_swing.scanner()
+            courants = signaux_swing.signaux_courants()
+            nouveaux = signaux_swing.scanner(courants=courants)
             print(f"Swing H4 : {len(nouveaux)} signal(aux) nouveau(x)"
                   + (" — " + ", ".join(f"{s['sens']} {s['symbole']}"
                                        for s in nouveaux) if nouveaux else ""))
         except Exception as exc:
             print(f"Scanner Swing H4 en panne (non bloquant) : "
                   f"{type(exc).__name__}: {str(exc)[:80]}")
+
+        # Les robots Swing (claudeswing, claudeswingH1) prennent ces mêmes
+        # signaux dans leurs comptes virtuels MarketLab, gèrent stops et
+        # objectifs heure par heure. Aucun courtier : c'est la simulation.
+        if courants is not None:
+            try:
+                from marketlab import comptes_swing
+                for e in comptes_swing.passage(courants):
+                    print(f"  robots Swing : {e}")
+            except Exception as exc:
+                print(f"Robots Swing en panne (non bloquant) : "
+                      f"{type(exc).__name__}: {str(exc)[:80]}")
     return bilan
 
 
