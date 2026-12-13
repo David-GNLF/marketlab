@@ -1,0 +1,31 @@
+name: Diagnostic réseau vers l'hébergeur
+
+# Déclenchement MANUEL uniquement. Né de la panne du 24/11→13/12 : « Publier
+# le site » expire en FTPS depuis les runners GitHub alors que le même FTPS
+# répond depuis le Bénin. Ce diagnostic dit QUEL port l'hébergeur bloque
+# depuis les adresses de GitHub — la preuve à joindre au ticket d'assistance,
+# ou la base du choix d'un transport de rechange (cPanel API sur 2083).
+# Il n'imprime JAMAIS d'identifiant : seulement des résultats de connexion.
+on:
+  workflow_dispatch:
+
+jobs:
+  sonder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Joignabilité des ports de l'hébergeur
+        env:
+          HOTE: ${{ secrets.MARKETLAB_FTP_HOTE }}
+        run: |
+          echo "== depuis le runner GitHub =="
+          for port in 21 990 22 443 2083; do
+            if timeout 15 bash -c "cat < /dev/null > /dev/tcp/$HOTE/$port" 2>/dev/null; then
+              echo "port $port : OUVERT"
+            else
+              echo "port $port : INJOIGNABLE (délai ou refus)"
+            fi
+          done
+          echo "== poignée de main FTPS explicite (AUTH TLS sur 21) =="
+          timeout 20 curl -v --ssl-reqd "ftp://$HOTE/" --user anonyme:anonyme 2>&1 \
+            | grep -E "Connected|SSL|TLS|timed out|Failed|530|220" | head -8 || true
