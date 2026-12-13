@@ -1,0 +1,16 @@
+date,regle,symbole,prix,sens,urgent
+2026-12-13 16:46,bascule_avis,USDCAD=X,1.4382,hausse,False
+2026-12-13 16:46,bascule_avis,AIR.PA,202.6,hausse,False
+2026-12-13 16:46,bascule_avis,NG=F,3.971,hausse,False
+2026-12-13 16:46,bascule_avis,USDCHF=X,0.8625,hausse,False
+2026-12-13 16:46,bascule_avis,COST,1048.88,hausse,False
+2026-12-13 16:46,bascule_avis,META,687.34,hausse,False
+2026-12-13 16:46,rsi_extreme,CT=F,92.39,baisse,False
+2026-12-13 16:46,bascule_avis,EURUSD=X,1.0762,baisse,False
+2026-12-13 16:46,bascule_avis,MC.PA,388.0,baisse,False
+2026-12-13 16:46,bascule_avis,GBPUSD=X,1.2918,baisse,False
+2026-12-13 16:46,bascule_avis,NVDA,127.53,baisse,False
+2026-12-13 16:46,agenda_macro,,,,False
+2026-12-13 16:46,mouvement_flash,XOM,152.5399932861328,baisse,True
+2026-12-13 16:46,mouvement_flash,TTE.PA,76.12999725341797,baisse,True
+2026-12-13 16:46,mouvement_flash,EURUSD=X,1.0761945247650146,baisse,True
