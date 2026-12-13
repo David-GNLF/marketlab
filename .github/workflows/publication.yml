@@ -1,12 +1,16 @@
 name: Publication quotidienne du site
 
-# Le calcul tourne ici, chez GitHub — pas sur le poste de travail, qui peut
+# DEPUIS LE 13/12/2026 LA PUBLICATION NOCTURNE VIT SUR LE VPS GNLF
+# (/opt/marketlab-src, cron 22h UTC) : l'hebergeur cPanel bloque TOUTES
+# les adresses de GitHub (ports 21/990/443/2083 testes injoignables le
+# 13/12 — 19 jours de site fige en nov.-dec.). Ce workflow reste en
+# declenchement MANUEL pour rejouer la generation si besoin ; les tests
+# de chaque push vivent dans tests.yml.
+# L'ancien contrat : le calcul tourne chez GitHub — pas sur le poste de travail, qui peut
 # rester éteint. Le site est ensuite poussé vers l'hébergement cPanel en FTPS.
 # 22h00 UTC = 23h00 au Bénin, après la clôture de Wall Street (20h00 UTC été).
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 22 * * *"
 
 concurrency:
   group: publication

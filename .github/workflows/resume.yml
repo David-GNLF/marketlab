@@ -4,8 +4,6 @@ name: Résumé quotidien du matin
 # canal de notification. Les alertes flash, elles, restent horaires.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 6 * * *"   # 06:00 UTC = 07:00 Bénin
 
 concurrency:
   group: resume

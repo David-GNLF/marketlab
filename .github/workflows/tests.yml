@@ -1,0 +1,24 @@
+name: Tests
+
+# La publication nocturne vit sur le VPS depuis le 13/12/2026, mais le
+# verrou de qualite reste ici : chaque push repasse la batterie. C'est le
+# meme contrat qu'avant — mieux vaut etre arrete par un test que publier
+# des chiffres faux — simplement decouple de la publication.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: pip install --quiet -r requirements-ci.txt
+      - run: python -m pytest tests/ -q

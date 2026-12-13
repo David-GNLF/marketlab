@@ -33,8 +33,6 @@ on:
         description: "Durée de la veille (minutes)"
         required: false
         default: "180"
-  schedule:
-    - cron: "5 * * * *"
 
 # cancel-in-progress: false — un déclenchement qui arrive pendant une veille
 # se met en file et prendra le relais à la fin, ce qui prolonge la couverture
