@@ -88,6 +88,19 @@ def un_passage(universes=None, dry_run=False) -> dict:
         except Exception as exc:
             print(f"Sonde de santé en panne (non bloquant) : "
                   f"{type(exc).__name__}: {str(exc)[:80]}")
+
+        # Le scanner Swing H4 du compte démo XM : une notification
+        # seulement quand les TROIS conditions sont réunies sur une bougie
+        # H4 close (tendance, repli du RSI, clôture au-delà de l'EMA 50).
+        try:
+            from marketlab import signaux_swing
+            nouveaux = signaux_swing.scanner()
+            print(f"Swing H4 : {len(nouveaux)} signal(aux) nouveau(x)"
+                  + (" — " + ", ".join(f"{s['sens']} {s['symbole']}"
+                                       for s in nouveaux) if nouveaux else ""))
+        except Exception as exc:
+            print(f"Scanner Swing H4 en panne (non bloquant) : "
+                  f"{type(exc).__name__}: {str(exc)[:80]}")
     return bilan
 
 
