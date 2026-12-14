@@ -14,3 +14,17 @@ date,regle,symbole,prix,sens,urgent
 2026-12-13 16:46,mouvement_flash,XOM,152.5399932861328,baisse,True
 2026-12-13 16:46,mouvement_flash,TTE.PA,76.12999725341797,baisse,True
 2026-12-13 16:46,mouvement_flash,EURUSD=X,1.0761945247650146,baisse,True
+2026-12-14 00:00,rsi_extreme,CT=F,92.39,baisse,False
+2026-12-14 05:01,rsi_extreme,ZW=F,534.75,hausse,False
+2026-12-14 05:01,bascule_avis,AUDUSD=X,0.6516,baisse,False
+2026-12-14 05:01,bascule_avis,NZDUSD=X,0.538,baisse,False
+2026-12-14 08:00,agenda_macro,,,,False
+2026-12-14 10:45,secousse_intraseance,BZ=F,85.97000122070312,hausse,True
+2026-12-14 14:30,agenda_macro,,,,False
+2026-12-14 17:01,bascule_avis,USDCHF=X,0.8651,hausse,False
+2026-12-14 17:01,bascule_avis,AUDUSD=X,0.6458,baisse,False
+2026-12-14 17:01,rsi_extreme,AUDUSD=X,0.6458,hausse,False
+2026-12-14 17:01,bascule_avis,EURUSD=X,1.0745,baisse,False
+2026-12-14 17:01,bascule_avis,GBPUSD=X,1.2855,baisse,False
+2026-12-14 17:01,bascule_avis,GOOGL,269.85,baisse,False
+2026-12-14 17:01,mouvement_flash,USDCAD=X,1.440690040588379,hausse,True
