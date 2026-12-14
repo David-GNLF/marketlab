@@ -28,7 +28,7 @@
 //| n'importe pas : l'automate lit lui-même H4 et H1.                |
 //+------------------------------------------------------------------+
 #property copyright "MarketLab — GNLF Consult"
-#property version   "1.00"
+#property version   "1.01"
 #property strict
 
 input double RisquePct           = 1.0;      // % du solde risqué par trade
@@ -75,6 +75,11 @@ void OnTick()
      {
       g_derniereH4 = tH4;
       int sens = SignalH4();
+      // pouls : une ligne par bougie H4 examinée, signal ou non — sans elle,
+      // une nuit sans signal ne se distingue pas d'un automate arrêté
+      Print("Bougie H4 close examinée sur ", Symbol(), " : ",
+            (sens == 0 ? "pas de signal" : (sens == 1 ? "signal ACHAT" : "signal VENTE")),
+            " (RSI ", DoubleToString(iRSI(NULL, PERIOD_H4, 14, PRICE_CLOSE, 1), 1), ")");
       if(sens != 0)
         {
          double distance = 2.0 * iATR(NULL, PERIOD_H4, 14, 1);
