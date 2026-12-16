@@ -1,32 +1,32 @@
 {
- "n": 11357,
- "n_effectif": 567,
- "taux_de_base_%": 46.5,
+ "n": 11393,
+ "n_effectif": 569,
+ "taux_de_base_%": 46.4,
  "paliers": [
   {
    "note_min": -58.5,
-   "note_max": 1.8,
-   "proba": 45.7,
-   "n": 3977
+   "note_max": 1.6,
+   "proba": 45.5,
+   "n": 3953
   },
   {
-   "note_min": 1.8,
-   "note_max": 6.2,
-   "proba": 46.7,
-   "n": 840
+   "note_min": 1.6,
+   "note_max": 4.4,
+   "proba": 46.5,
+   "n": 540
   },
   {
-   "note_min": 6.2,
+   "note_min": 4.4,
    "note_max": 81.3,
-   "proba": 47.0,
-   "n": 6540
+   "proba": 46.9,
+   "n": 6900
   }
  ],
- "brier_avant": 0.2979,
+ "brier_avant": 0.2978,
  "brier_calibre": 0.2487,
- "brier_taux_de_base": 0.2488,
- "gain_sur_taux_de_base": 3.6e-05,
- "t": 0.14,
+ "brier_taux_de_base": 0.2487,
+ "gain_sur_taux_de_base": 4.7e-05,
+ "t": 0.17,
  "apporte_quelque_chose": false,
  "statut": "la note n'apporte rien de démontrable : la courbe calibrée ne fait pas mieux que d'annoncer le taux de base à tout le monde. Les probabilités affichées sont donc ramenées près de ce taux — c'est honnête, et déjà bien plus juste que les 83 % annoncés auparavant, qui étaient pires qu'un tirage à pile ou face.",
  "methode": "régression isotone sur le journal : on n'invente aucune forme, on suit la fréquence de hausse réellement observée par tranche de note. Comparaison au score de Brier."
