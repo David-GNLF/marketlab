@@ -1,53 +1,53 @@
 {
- "n_evalues": 11393,
+ "n_evalues": 11429,
  "ic_par_composante": {
   "technique": {
-   "ic": -0.044,
-   "n": 11361,
-   "n_effectif": 568,
-   "ic_borne_basse_95": -0.126,
+   "ic": -0.042,
+   "n": 11397,
+   "n_effectif": 569,
+   "ic_borne_basse_95": -0.124,
    "prouve": false
   },
   "prevision": {
-   "ic": -0.074,
-   "n": 11361,
-   "n_effectif": 568,
-   "ic_borne_basse_95": -0.155,
+   "ic": -0.073,
+   "n": 11397,
+   "n_effectif": 569,
+   "ic_borne_basse_95": -0.154,
    "prouve": false
   },
   "analogues": {
-   "ic": -0.091,
-   "n": 11361,
-   "n_effectif": 568,
+   "ic": -0.092,
+   "n": 11397,
+   "n_effectif": 569,
    "ic_borne_basse_95": -0.172,
    "prouve": false
   },
   "fondamentaux": {
-   "ic": -0.029,
-   "n": 3606,
-   "n_effectif": 180,
+   "ic": -0.03,
+   "n": 3622,
+   "n_effectif": 181,
    "ic_borne_basse_95": -0.175,
    "prouve": false
   },
   "moteurs": {
    "ic": 0.084,
-   "n": 4468,
-   "n_effectif": 223,
+   "n": 4484,
+   "n_effectif": 224,
    "ic_borne_basse_95": -0.048,
    "prouve": false
   },
   "saisonnalite": {
    "ic": 0.053,
-   "n": 8129,
-   "n_effectif": 406,
+   "n": 8165,
+   "n_effectif": 408,
    "ic_borne_basse_95": -0.044,
    "prouve": false
   },
   "sentiment": {
    "ic": 0.019,
-   "n": 8129,
-   "n_effectif": 406,
-   "ic_borne_basse_95": -0.079,
+   "n": 8165,
+   "n_effectif": 408,
+   "ic_borne_basse_95": -0.078,
    "prouve": false
   }
  },
@@ -56,57 +56,57 @@
  "horizon_seances": 20,
  "candidats": {
   "brokers": {
-   "ic": -0.043,
-   "n": 8093,
-   "n_effectif": 404,
-   "ic_borne_basse_95": -0.14,
+   "ic": -0.041,
+   "n": 8129,
+   "n_effectif": 406,
+   "ic_borne_basse_95": -0.137,
    "prouve": false
   },
   "filtre_marche": {
-   "ic": -0.05,
-   "n": 3985,
-   "n_effectif": 199,
-   "ic_borne_basse_95": -0.187,
+   "ic": -0.049,
+   "n": 4003,
+   "n_effectif": 200,
+   "ic_borne_basse_95": -0.186,
    "prouve": false
   },
   "force_relative": {
-   "ic": -0.031,
-   "n": 3985,
-   "n_effectif": 199,
-   "ic_borne_basse_95": -0.169,
+   "ic": -0.03,
+   "n": 4003,
+   "n_effectif": 200,
+   "ic_borne_basse_95": -0.168,
    "prouve": false
   },
   "alignement_horizons": {
-   "ic": -0.024,
-   "n": 7949,
-   "n_effectif": 397,
-   "ic_borne_basse_95": -0.122,
+   "ic": -0.021,
+   "n": 7985,
+   "n_effectif": 399,
+   "ic_borne_basse_95": -0.119,
    "prouve": false
   },
   "note_retournee": {
    "ic": 0.101,
    "n": 1656,
    "n_effectif": 82,
-   "ic_borne_basse_95": -0.117,
+   "ic_borne_basse_95": -0.118,
    "prouve": false
   },
   "surprise": {
-   "ic": -0.018,
-   "n": 1179,
-   "n_effectif": 58,
-   "ic_borne_basse_95": -0.273,
+   "ic": -0.017,
+   "n": 1186,
+   "n_effectif": 59,
+   "ic_borne_basse_95": -0.271,
    "prouve": false
   },
   "regle_ecole": {
-   "ic": -0.069,
-   "n": 5933,
-   "n_effectif": 296,
-   "ic_borne_basse_95": -0.182,
+   "ic": -0.067,
+   "n": 5969,
+   "n_effectif": 298,
+   "ic_borne_basse_95": -0.179,
    "prouve": false
   }
  },
- "statut": "aucune composante n'a démontré de pouvoir prédictif sur 11393 verdicts (aucun IC significativement positif à 95 %) : pondérations de base conservées",
- "date": "2026-12-16 22:01",
+ "statut": "aucune composante n'a démontré de pouvoir prédictif sur 11429 verdicts (aucun IC significativement positif à 95 %) : pondérations de base conservées",
+ "date": "2026-12-17 22:00",
  "poids_base": {
   "technique": 0.25,
   "prevision": 0.2,
