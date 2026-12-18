@@ -12,6 +12,9 @@ Configuration : `data_local/cpanel.json` (jamais versionné) —
       "dossier_distant": "/public_html/marketlab"
     }
 
+Si le site est servi par cette machine, la clé `racine_locale` remplace le
+transfert par une copie locale (voir `depot_local.py`).
+
 Le transfert est **différentiel** : seuls les fichiers dont la taille diffère
 sont renvoyés, ce qui évite de retransmettre le front à chaque publication.
 
@@ -33,6 +36,7 @@ from datetime import datetime
 from pathlib import Path
 
 from marketlab import config
+from marketlab.depot_local import SessionLocale
 
 CONFIG_PATH = config.DATA_DIR / "cpanel.json"
 
@@ -68,6 +72,10 @@ def charger_config() -> dict:
             "dossier_distant": os.environ.get("MARKETLAB_FTP_DOSSIER",
                                               "/public_html/marketlab"),
         }
+    if cfg.get("racine_locale"):
+        if not cfg.get("dossier_distant"):
+            raise RuntimeError("racine_locale exige aussi dossier_distant")
+        return {**cfg, "hote": "local"}
     manquants = [c for c in ("hote", "utilisateur", "mot_de_passe",
                              "dossier_distant") if not cfg.get(c)]
     if manquants:
@@ -86,6 +94,9 @@ def _connecter(cfg: dict, tentatives: int = 3) -> ftplib.FTP_TLS:
     nuit entière. Un hébergement mutualisé retarde ou refuse une connexion de
     temps à autre — il faut le supporter, pas s'y casser.
     """
+    if cfg.get("racine_locale"):
+        return SessionLocale(cfg["racine_locale"], cfg["dossier_distant"])
+
     dernier = None
     for essai in range(1, tentatives + 1):
         try:

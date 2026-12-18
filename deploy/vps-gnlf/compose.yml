@@ -1,0 +1,27 @@
+# MarketLab, servi par le VPS qui le fabrique (flotte-gnlf), derrière Caddy.
+# Espace à part : son réseau, ses plafonds, aucun port ouvert sur Internet.
+# 10.70.0.1 = réseau privé : sert au relais de vps-hub pendant le déménagement.
+name: marketlab
+services:
+  web:
+    image: php:8.3-apache
+    restart: unless-stopped
+    environment:
+      APACHE_RUN_USER: "#1500"
+      APACHE_RUN_GROUP: "#1500"
+    command: >
+      bash -c "a2enmod -q rewrite headers remoteip >/dev/null && a2dissite -q 000-default >/dev/null;
+               a2ensite -q marketlab >/dev/null; exec apache2-foreground"
+    ports:
+      - "127.0.0.1:8200:80"
+      - "10.70.0.1:8200:80"
+    volumes:
+      - /opt/marketlab/public_html/marketlab:/home/gnlfcons/public_html/marketlab
+      - ./apache-marketlab.conf:/etc/apache2/sites-available/marketlab.conf:ro
+      - ./php-marketlab.ini:/usr/local/etc/php/conf.d/zz-marketlab.ini:ro
+    mem_limit: 384m
+    cpus: 1.0
+    pids_limit: 150
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
