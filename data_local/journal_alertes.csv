@@ -118,3 +118,6 @@ date,regle,symbole,prix,sens,urgent
 2026-12-18 18:30,bascule_avis,GOOGL,282.27,baisse,False
 2026-12-18 18:30,bascule_avis,ASML.AS,1322.6,baisse,False
 2026-12-18 18:30,bascule_avis,MC.PA,368.05,baisse,False
+2026-12-19 06:30,bascule_avis,7203.T,3314.0,hausse,False
+2026-12-19 06:30,bascule_avis,CC=F,5595.0,neutre,False
+2026-12-19 06:30,bascule_avis,NZDUSD=X,0.5349,baisse,False
