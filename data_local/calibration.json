@@ -1,31 +1,31 @@
 {
- "n": 11389,
- "n_effectif": 569,
- "taux_de_base_%": 46.7,
+ "n": 11443,
+ "n_effectif": 572,
+ "taux_de_base_%": 46.8,
  "paliers": [
   {
    "note_min": -58.5,
-   "note_max": 1.8,
-   "proba": 44.9,
-   "n": 4069
+   "note_max": 1.6,
+   "proba": 45.0,
+   "n": 4063
   },
   {
-   "note_min": 1.8,
-   "note_max": 4.3,
+   "note_min": 1.6,
+   "note_max": 6.1,
    "proba": 46.9,
-   "n": 480
+   "n": 840
   },
   {
-   "note_min": 4.3,
+   "note_min": 6.1,
    "note_max": 81.3,
-   "proba": 47.7,
-   "n": 6840
+   "proba": 47.8,
+   "n": 6540
   }
  ],
- "brier_avant": 0.2955,
- "brier_calibre": 0.2487,
- "brier_taux_de_base": 0.2489,
- "gain_sur_taux_de_base": 0.000181,
+ "brier_avant": 0.2953,
+ "brier_calibre": 0.2488,
+ "brier_taux_de_base": 0.249,
+ "gain_sur_taux_de_base": 0.00018,
  "t": 0.33,
  "apporte_quelque_chose": false,
  "statut": "la note n'apporte rien de démontrable : la courbe calibrée ne fait pas mieux que d'annoncer le taux de base à tout le monde. Les probabilités affichées sont donc ramenées près de ce taux — c'est honnête, et déjà bien plus juste que les 83 % annoncés auparavant, qui étaient pires qu'un tirage à pile ou face.",
