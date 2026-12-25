@@ -168,3 +168,5 @@ date,regle,symbole,prix,sens,urgent
 2026-12-24 20:01,bascule_avis,6758.T,4262.0,hausse,False
 2026-12-24 20:01,bascule_avis,EURUSD=X,1.071,baisse,False
 2026-12-24 20:01,bascule_avis,0700.HK,360.6,baisse,False
+2026-12-25 08:01,bascule_avis,6758.T,4261.0,hausse,False
+2026-12-25 08:01,bascule_avis,0700.HK,358.8,baisse,False
