@@ -172,3 +172,10 @@ date,regle,symbole,prix,sens,urgent
 2026-12-25 08:01,bascule_avis,0700.HK,358.8,baisse,False
 2026-12-26 08:30,bascule_avis,EURUSD=X,1.0675,baisse,False
 2026-12-27 21:15,bascule_avis,EURUSD=X,1.0696,baisse,False
+2026-12-28 07:15,secousse_intraseance,AUDUSD=X,0.6480041146278381,baisse,True
+2026-12-28 07:15,secousse_intraseance,NZDUSD=X,0.5365382432937622,baisse,True
+2026-12-28 09:15,bascule_avis,SIE.DE,264.25,hausse,False
+2026-12-28 09:30,bascule_avis,USDJPY=X,162.857,hausse,False
+2026-12-28 09:30,mouvement_flash,NG=F,2.9059998989105225,baisse,True
+2026-12-28 19:45,bascule_avis,GC=F,3601.8,baisse,False
+2026-12-28 21:15,bascule_avis,AAPL,343.76,hausse,False
