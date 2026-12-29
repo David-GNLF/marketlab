@@ -179,3 +179,12 @@ date,regle,symbole,prix,sens,urgent
 2026-12-28 09:30,mouvement_flash,NG=F,2.9059998989105225,baisse,True
 2026-12-28 19:45,bascule_avis,GC=F,3601.8,baisse,False
 2026-12-28 21:15,bascule_avis,AAPL,343.76,hausse,False
+2026-12-29 07:45,bascule_avis,GC=F,3629.3999,baisse,False
+2026-12-29 08:45,secousse_intraseance,KC=F,279.29998779296875,baisse,True
+2026-12-29 09:30,bascule_avis,TTE.PA,80.09,hausse,False
+2026-12-29 09:45,bascule_avis,GBPUSD=X,1.2796,baisse,False
+2026-12-29 10:45,secousse_intraseance,KC=F,278.6499938964844,baisse,True
+2026-12-29 19:45,bascule_avis,GC=F,3550.8999,baisse,False
+2026-12-29 20:00,agenda_macro,,,,False
+2026-12-29 21:45,bascule_avis,GBPUSD=X,1.2732,baisse,False
+2026-12-29 21:45,bascule_avis,EURUSD=X,1.0629,baisse,False
