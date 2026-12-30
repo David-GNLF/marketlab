@@ -188,3 +188,7 @@ date,regle,symbole,prix,sens,urgent
 2026-12-29 20:00,agenda_macro,,,,False
 2026-12-29 21:45,bascule_avis,GBPUSD=X,1.2732,baisse,False
 2026-12-29 21:45,bascule_avis,EURUSD=X,1.0629,baisse,False
+2026-12-30 09:30,bascule_avis,SIE.DE,265.95,hausse,False
+2026-12-30 10:00,bascule_avis,KC=F,273.05,baisse,False
+2026-12-30 10:00,mouvement_flash,NG=F,2.73799991607666,baisse,True
+2026-12-30 22:01,bascule_avis,KC=F,283.6,neutre,False
