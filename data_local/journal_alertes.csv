@@ -192,3 +192,5 @@ date,regle,symbole,prix,sens,urgent
 2026-12-30 10:00,bascule_avis,KC=F,273.05,baisse,False
 2026-12-30 10:00,mouvement_flash,NG=F,2.73799991607666,baisse,True
 2026-12-30 22:01,bascule_avis,KC=F,283.6,neutre,False
+2026-12-31 10:15,bascule_avis,KC=F,274.15,baisse,False
+2026-12-31 10:15,mouvement_flash,HG=F,6.124499797821045,hausse,True
